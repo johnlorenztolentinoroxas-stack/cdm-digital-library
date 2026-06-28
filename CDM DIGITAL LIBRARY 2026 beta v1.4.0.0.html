@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>CDM Digital Library | Colegio de Montalban</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+/* ===== RESET & BASE ===== */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Poppins',sans-serif;background:#fff;color:#1c2b1e;min-height:100vh;display:flex;flex-direction:column}
+
+/* ===== VARIABLES ===== */
+:root{
+  --green:#1a6b3c;
+  --green-dark:#145530;
+  --green-light:#e8f5ee;
+  --green-mid:#2e8b57;
+  --green-border:#c8ddd0;
+  --text:#1c2b1e;
+  --text-muted:#5a7a65;
+  --white:#fff;
+  --serif:'Times New Roman',Times,serif;
+}
+
+/* ===== NAVBAR ===== */
+.navbar{
+  background:#fff;
+  border-bottom:2px solid var(--green-border);
+  padding:0 2rem;
+  height:64px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  position:sticky;
+  top:0;
+  z-index:100;
+  box-shadow:0 2px 8px rgba(26,107,60,0.08);
+}
+.navbar-brand{
+  display:flex;
+  align-items:center;
+  gap:0.75rem;
+  text-decoration:none;
+  cursor:pointer;
+}
+.navbar-logo{
+  width:44px;height:44px;
+  border-radius:8px;
+  overflow:hidden;
+  flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+}
+.navbar-logo img{
+  width:100%;height:100%;
+  object-fit:contain;
+}
+.navbar-title{
+  font-family:var(--serif);
+  font-size:1.15rem;
+  font-weight:700;
+  color:var(--green);
+  line-height:1.2;
+}
+.navbar-title small{
+  display:block;
+  font-family:'Poppins',sans-serif;
+  font-size:0.65rem;
+  font-weight:400;
+  color:var(--text-muted);
+  letter-spacing:0.04em;
+  text-transform:uppercase;
+}
+.navbar-actions{display:flex;align-items:center;gap:1rem}
+.btn-bookmark-nav{
+  background:none;border:2px solid var(--green-border);
+  border-radius:8px;padding:0.4rem 0.9rem;
+  display:flex;align-items:center;gap:0.5rem;
+  cursor:pointer;font-family:'Poppins',sans-serif;
+  font-size:0.8rem;font-weight:500;color:var(--green);
+  transition:all 0.2s;
+}
+.btn-bookmark-nav:hover{background:var(--green-light);border-color:var(--green)}
+.bookmark-count{
+  background:var(--green);color:#fff;
+  border-radius:99px;padding:0 6px;
+  font-size:0.7rem;font-weight:600;min-width:20px;text-align:center;
+  display:none;
+}
+.bookmark-count.visible{display:inline-block}
+
+/* ===== VIEWS ===== */
+.view{display:none;flex:1}
+.view.active{display:block}
+
+/* ===== LANDING ===== */
+.landing-hero{
+  background:#fff;
+  border-bottom:none;
+  padding:4rem 2rem 2rem;
+  text-align:center;
+}
+.hero-eyebrow{
+  font-size:0.75rem;font-weight:600;
+  color:var(--green);letter-spacing:0.12em;
+  text-transform:uppercase;margin-bottom:1rem;
+}
+.hero-card{
+  display:inline-block;
+  background:transparent;
+  border:none;
+  border-radius:0;
+  padding:1.5rem 2rem;
+  box-shadow:none;
+  max-width:1100px;
+  width:100%;
+  margin-bottom:2rem;
+}
+.hero-card-title{
+  font-family:var(--serif);
+  font-size:4.8rem; /* ← ADJUST TITLE SIZE HERE */
+  font-weight:800;
+  color:#111;
+  line-height:1.2;
+  margin-bottom:0.3rem;
+  width:fit-content;
+  margin-left:auto;
+  margin-right:auto;
+}
+.hero-card-sub{
+  font-family:var(--serif);
+  font-size:3.2rem; /* ← ADJUST SUBTITLE SIZE HERE (currently 2.2rem) */
+  font-weight:400;
+  color:#111;
+  font-style:normal;
+}
+.hero-stats{
+  display:flex;align-items:center;justify-content:center;
+  gap:2rem;flex-wrap:wrap;margin-top:1.5rem;
+}
+.stat-chip{
+  background:#fff;border:1.5px solid var(--green-border);
+  border-radius:99px;padding:0.35rem 1rem;
+  font-size:0.8rem;color:var(--text-muted);font-weight:500;
+}
+.stat-chip strong{color:var(--green)}
+
+/* ===== SEARCH BAR ===== */
+.search-wrap{
+  max-width:560px;margin:2rem auto 0;
+  position:relative;
+}
+.search-input{
+  width:100%;padding:0.9rem 1.2rem 0.9rem 3rem;
+  border:2px solid var(--green-border);border-radius:99px;
+  font-family:'Poppins',sans-serif;font-size:0.95rem;
+  background:#fff;color:var(--text);outline:none;
+  transition:border-color 0.2s,box-shadow 0.2s;
+}
+.search-input:focus{border-color:var(--green);box-shadow:0 0 0 4px rgba(26,107,60,0.08)}
+.search-icon{
+  position:absolute;left:1.1rem;top:50%;transform:translateY(-50%);
+  color:var(--text-muted);font-size:1rem;pointer-events:none;
+}
+.search-clear{
+  position:absolute;right:1.1rem;top:50%;transform:translateY(-50%);
+  background:none;border:none;cursor:pointer;color:var(--text-muted);
+  font-size:1.1rem;display:none;padding:2px;
+}
+.search-clear.visible{display:block}
+.autocomplete-dropdown{
+  position:absolute;top:calc(100% + 8px);left:0;right:0;
+  background:#fff;border:2px solid var(--green-border);border-radius:12px;
+  box-shadow:0 8px 32px rgba(26,107,60,0.13);
+  max-height:320px;overflow-y:auto;z-index:200;display:none;
+}
+.autocomplete-dropdown.open{display:block}
+.ac-item{
+  padding:0.6rem 1.1rem;cursor:pointer;
+  border-bottom:1px solid var(--green-border);
+  transition:background 0.15s;
+  text-align:left;
+}
+.ac-item:last-child{border-bottom:none}
+.ac-item:hover,.ac-item.selected{background:var(--green-light)}
+.ac-item-title{font-size:0.86rem;font-family:var(--serif);color:var(--text);font-weight:600;text-align:left}
+.ac-item-tags{margin-top:3px;display:flex;gap:3px;flex-wrap:wrap;text-align:left}
+.ac-item-tags .tag-badge{font-size:0.6rem;padding:0.1rem 0.45rem}
+.ac-no-results{padding:1rem;text-align:center;color:var(--text-muted);font-size:0.85rem}
+
+/* ===== INSTITUTE CARDS ===== */
+.institutes-section{padding:3rem 2rem 4rem;max-width:960px;margin:0 auto}
+
+/* ===== HOW TO USE ===== */
+.howto-section{
+  max-width:820px;margin:0 auto;
+  padding:0 2rem 5rem;
+}
+.howto-heading{
+  font-family:var(--serif);font-size:1.3rem;font-weight:700;
+  color:var(--text);text-align:left;margin-bottom:0.75rem;
+}
+
+.howto-body{
+  font-size:0.875rem;line-height:1.95;color:var(--text-muted);
+  text-align:left;
+}
+.howto-body p{margin-bottom:1rem}
+.howto-tags{
+  display:inline-flex;align-items:left;
+  flex-wrap:wrap;gap:0.35rem;
+  vertical-align:left;
+}
+.institutes-heading{
+  font-family:var(--serif);font-size:1.4rem;
+  color:var(--text);text-align:center;margin-bottom:2.5rem;
+}
+.institutes-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;
+}
+.institute-card{
+  background:#fff;border:2px solid var(--green-border);
+  border-radius:16px;padding:2rem 1.5rem;
+  text-align:center;cursor:pointer;
+  transition:all 0.25s;text-decoration:none;
+  display:flex;flex-direction:column;align-items:center;gap:1rem;
+}
+.institute-card:hover{
+  border-color:var(--green);background:var(--green-light);
+  transform:translateY(-4px);box-shadow:0 8px 24px rgba(26,107,60,0.13);
+}
+.institute-icon{
+  width:64px;height:64px;border-radius:16px;
+  background:var(--green);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:1.8rem;
+}
+.institute-name{
+  font-family:var(--serif);font-size:1.1rem;font-weight:700;color:var(--green);
+}
+.institute-desc{font-size:0.78rem;color:var(--text-muted);line-height:1.5}
+.institute-count{
+  background:var(--green-light);border:1.5px solid var(--green-border);
+  border-radius:99px;padding:0.25rem 0.8rem;
+  font-size:0.75rem;font-weight:600;color:var(--green);
+}
+
+/* ===== INSTITUTE PAGE ===== */
+.page-header{
+  background:linear-gradient(135deg,#f0f9f4 0%,#e8f5ee 100%);
+  border-bottom:2px solid var(--green-border);
+  padding:2rem;
+}
+.back-btn{
+  background:none;border:none;cursor:pointer;
+  display:flex;align-items:center;gap:0.5rem;
+  color:var(--green);font-family:'Poppins',sans-serif;
+  font-size:0.85rem;font-weight:500;padding:0;margin-bottom:1rem;
+  transition:gap 0.2s;
+}
+.back-btn:hover{gap:0.7rem}
+.page-title{font-family:var(--serif);font-size:1.8rem;font-weight:700;color:var(--green)}
+.page-subtitle{font-size:0.85rem;color:var(--text-muted);margin-top:0.25rem}
+
+.controls-bar{
+  padding:1.5rem 2rem;border-bottom:1px solid var(--green-border);
+  background:#fff;
+}
+.controls-top{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:1rem}
+.search-wrap-inline{position:relative;flex:1;min-width:200px;max-width:400px}
+.search-wrap-inline .search-input{border-radius:10px}
+.book-count-label{font-size:0.82rem;color:var(--text-muted);margin-left:auto;white-space:nowrap}
+.filter-pills{display:flex;gap:0.5rem;flex-wrap:wrap}
+.pill{
+  background:#fff;border:1.5px solid var(--green-border);
+  border-radius:99px;padding:0.3rem 0.9rem;
+  font-family:'Poppins',sans-serif;font-size:0.78rem;font-weight:500;
+  color:var(--text-muted);cursor:pointer;transition:all 0.2s;
+}
+.pill:hover{border-color:var(--green);color:var(--green)}
+.pill.active{background:var(--green);border-color:var(--green);color:#fff}
+
+/* ===== BOOK LIST ===== */
+.book-list{padding:1.5rem 2rem;max-width:900px;margin:0 auto}
+.book-row{
+  display:flex;align-items:center;gap:1rem;
+  padding:1rem 1.25rem;
+  border:1.5px solid var(--green-border);border-radius:12px;
+  margin-bottom:0.75rem;background:#fff;
+  transition:all 0.2s;
+}
+.book-row:hover{border-color:var(--green);box-shadow:0 2px 12px rgba(26,107,60,0.08)}
+.book-row-info{flex:1;min-width:0}
+.book-row-title{
+  font-family:var(--serif);font-size:1rem;font-weight:700;
+  color:var(--text);line-height:1.35;margin-bottom:0.4rem;
+}
+.book-row-tags{display:flex;gap:0.35rem;flex-wrap:wrap}
+.tag-badge{
+  font-size:0.68rem;font-weight:600;padding:0.2rem 0.6rem;
+  border-radius:99px;border:1.5px solid;white-space:nowrap;
+  font-family:'Poppins',sans-serif;
+}
+.tag-Education{color:#1a6b3c;border-color:#a8d5b8;background:#f0fbf4}
+.tag-Business{color:#7b4a0a;border-color:#f0c88a;background:#fff8ec}
+.tag-ICT{color:#1a3d6b;border-color:#a0b8d8;background:#eef4fc}
+.tag-Comp-Eng{color:#4a0a6b;border-color:#c0a0d8;background:#f7eefb}
+.tag-Ed-Tech{color:#6b3a1a;border-color:#d8b8a0;background:#fdf4ee}
+.tag-HRM{color:#5a1a1a;border-color:#d8a0a0;background:#fdf0f0}
+.tag-HE{color:#0a5a5a;border-color:#a0d0d0;background:#eefafa}
+.tag-Gen-Ed{color:#4a4a1a;border-color:#d0d0a0;background:#fafaee}
+.tag-Research{color:#1a4a4a;border-color:#a0c8c8;background:#eef8f8}
+.tag-Science-Ed{color:#1a1a5a;border-color:#a0a8d8;background:#eeeefb}
+.book-row-actions{display:flex;align-items:center;gap:0.5rem;flex-shrink:0}
+.btn-read{
+  background:var(--green);color:#fff;
+  border:none;border-radius:8px;padding:0.45rem 1rem;
+  font-family:'Poppins',sans-serif;font-size:0.78rem;font-weight:600;
+  cursor:pointer;display:flex;align-items:center;gap:0.4rem;
+  transition:background 0.2s;white-space:nowrap;
+}
+.btn-read:hover{background:var(--green-dark)}
+.btn-bm{
+  background:none;border:1.5px solid var(--green-border);
+  border-radius:8px;padding:0.45rem 0.55rem;
+  cursor:pointer;font-size:1rem;color:var(--text-muted);
+  transition:all 0.2s;
+}
+.btn-bm:hover{border-color:var(--green);color:var(--green);background:var(--green-light)}
+.btn-bm.bookmarked{border-color:var(--green);color:var(--green);background:var(--green-light)}
+
+/* ===== BOOK DETAIL ===== */
+.detail-wrap{max-width:700px;margin:0 auto;padding:2rem}
+.detail-card{
+  background:#fff;border:2px solid var(--green-border);
+  border-radius:16px;padding:2.5rem;
+  box-shadow:0 4px 20px rgba(26,107,60,0.08);
+}
+.detail-icon{
+  width:72px;height:72px;background:var(--green-light);
+  border:2px solid var(--green-border);border-radius:16px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:2rem;margin-bottom:1.5rem;
+}
+.detail-title{
+  font-family:var(--serif);font-size:1.7rem;font-weight:700;
+  color:var(--text);line-height:1.3;margin-bottom:1rem;
+}
+.detail-tags{display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:2rem}
+.detail-actions{display:flex;gap:1rem;flex-wrap:wrap}
+.btn-read-lg{
+  background:var(--green);color:#fff;
+  border:none;border-radius:10px;padding:0.75rem 1.8rem;
+  font-family:'Poppins',sans-serif;font-size:0.92rem;font-weight:600;
+  cursor:pointer;display:flex;align-items:center;gap:0.5rem;
+  transition:background 0.2s;
+}
+.btn-read-lg:hover{background:var(--green-dark)}
+.btn-bm-lg{
+  background:#fff;color:var(--green);
+  border:2px solid var(--green-border);border-radius:10px;
+  padding:0.75rem 1.5rem;
+  font-family:'Poppins',sans-serif;font-size:0.92rem;font-weight:600;
+  cursor:pointer;display:flex;align-items:center;gap:0.5rem;
+  transition:all 0.2s;
+}
+.btn-bm-lg:hover,.btn-bm-lg.bookmarked{background:var(--green-light);border-color:var(--green)}
+.detail-note{
+  margin-top:2rem;padding:1rem 1.25rem;
+  background:var(--green-light);border:1.5px solid var(--green-border);
+  border-radius:10px;font-size:0.82rem;color:var(--text-muted);
+}
+
+/* ===== BOOKMARKS ===== */
+.bookmarks-empty{
+  text-align:center;padding:4rem 2rem;color:var(--text-muted);
+}
+.bookmarks-empty-icon{font-size:3rem;margin-bottom:1rem}
+.bookmarks-empty-title{font-family:var(--serif);font-size:1.3rem;color:var(--text);margin-bottom:0.5rem}
+
+/* ===== EMPTY STATE ===== */
+.no-results{
+  text-align:center;padding:3rem;color:var(--text-muted);
+}
+.no-results-icon{font-size:2.5rem;margin-bottom:0.75rem}
+
+/* ===== FOOTER ===== */
+footer{
+  background:var(--green);color:#fff;
+  padding:2.5rem 2rem;margin-top:auto;
+}
+.footer-inner{
+  max-width:900px;margin:0 auto;
+  display:grid;grid-template-columns:1fr 1fr 1fr;gap:2rem;
+  align-items:start;
+}
+.footer-brand-title{
+  font-family:var(--serif);font-size:1.1rem;font-weight:700;
+  margin-bottom:0.4rem;
+}
+.footer-brand-sub{font-size:0.75rem;opacity:0.75;line-height:1.6}
+.footer-col-title{
+  font-size:0.75rem;font-weight:600;letter-spacing:0.08em;
+  text-transform:uppercase;opacity:0.6;margin-bottom:0.75rem;
+}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:0.4rem}
+.footer-links li{font-size:0.8rem;opacity:0.85;cursor:pointer;transition:opacity 0.15s}
+.footer-links li:hover{opacity:1}
+.footer-bottom{
+  max-width:900px;margin:2rem auto 0;padding-top:1.5rem;
+  border-top:1px solid rgba(255,255,255,0.2);
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:0.5rem;
+}
+.footer-copy{font-size:0.75rem;opacity:0.65}
+.footer-badge{
+  font-size:0.72rem;opacity:0.65;
+  background:rgba(255,255,255,0.1);border-radius:99px;
+  padding:0.25rem 0.75rem;
+}
+
+/* ===== RESPONSIVE — TABLET (≤900px) ===== */
+@media(max-width:900px){
+  .institutes-grid{grid-template-columns:repeat(2,1fr);gap:1.5rem}
+  .footer-inner{grid-template-columns:1fr 1fr}
+  .hero-card-title{font-size:3rem} /* ← tablet title size */
+  .hero-card-sub{font-size:1.75rem}
+  .book-list{padding:1rem}
+  .controls-bar{padding:1rem}
+}
+
+/* ===== RESPONSIVE — LARGE PHONE (≤640px) ===== */
+@media(max-width:640px){
+  .navbar{padding:0 1rem;height:56px}
+  .navbar-title{font-size:0.95rem}
+  .navbar-title small{display:none}
+  .navbar-logo{width:36px;height:36px}
+
+  .landing-hero{padding:2.5rem 1rem 1.5rem}
+  .hero-card{padding:1rem}
+  .hero-card-title{font-size:2.2rem} /* ← large-phone title size */
+  .hero-card-sub{font-size:1.35rem}
+  .hero-eyebrow{font-size:0.68rem}
+  .hero-stats{gap:0.75rem}
+  .stat-chip{font-size:0.72rem;padding:0.28rem 0.7rem}
+
+  .institutes-section{padding:2rem 1rem 4rem}
+  .institutes-grid{grid-template-columns:1fr;gap:1rem}
+  .institute-card{padding:1.5rem 1.25rem;flex-direction:row;text-align:left;gap:1rem}
+  .institute-icon{width:48px;height:48px;font-size:1.4rem;flex-shrink:0}
+  .institute-name{font-size:1rem}
+  .institute-desc{font-size:0.72rem}
+
+  .page-header{padding:1.25rem 1rem}
+  .page-title{font-size:1.4rem}
+  .controls-bar{padding:0.9rem 1rem}
+  .controls-top{flex-direction:column;align-items:stretch}
+  .book-count-label{margin-left:0;font-size:0.75rem}
+  .book-list{padding:1rem}
+  .book-row{padding:0.85rem 1rem}
+  .book-row-title{font-size:0.9rem}
+  .btn-read{font-size:0.72rem;padding:0.4rem 0.75rem}
+
+  .detail-wrap{padding:1rem}
+  .detail-card{padding:1.25rem}
+  .detail-title{font-size:1.2rem}
+  .detail-actions{flex-direction:column}
+  .btn-read-lg,.btn-bm-lg{width:100%;justify-content:center}
+
+  .footer-inner{grid-template-columns:1fr;gap:1.5rem}
+  .footer-bottom{flex-direction:column;align-items:flex-start;gap:0.4rem}
+}
+
+/* ===== RESPONSIVE — SMALL PHONE (≤400px) ===== */
+@media(max-width:400px){
+  .hero-card-title{font-size:1.8rem} /* ← small-phone title size */
+  .hero-card-sub{font-size:1.1rem}
+  .book-row{flex-direction:column;align-items:flex-start}
+  .book-row-actions{width:100%;justify-content:flex-end}
+  .filter-pills{gap:0.35rem}
+  .pill{font-size:0.72rem;padding:0.25rem 0.7rem}
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="navbar-brand" onclick="goHome()">
+    <div class="navbar-logo"><img src="https://res.cloudinary.com/dsxijw0jv/image/upload/v1782627964/unnamed_hvxcqf.png" alt="CDM Logo"/></div>
+    <div class="navbar-title">
+      CDM Digital Library
+      <small>Colegio de Montalban</small>
+    </div>
+  </div>
+  <div class="navbar-actions">
+    <button class="btn-bookmark-nav" onclick="showBookmarks()">
+      🔖 Bookmarks
+      <span class="bookmark-count" id="bmCount">0</span>
+    </button>
+  </div>
+</nav>
+
+<!-- VIEW: LANDING -->
+<div class="view active" id="view-landing">
+  <div class="landing-hero">
+    <div class="hero-eyebrow">Digital Resource Collection</div>
+    <div class="hero-card">
+      <div class="hero-card-title">Colegio de Montalban</div>
+      <div class="hero-card-sub">Digital Library</div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-chip"><strong id="totalCount">150</strong> Books Available</div>
+      <div class="stat-chip"><strong>3</strong> Colleges</div>
+      <div class="stat-chip"><strong>10</strong> Subject Categories</div>
+    </div>
+    <div class="search-wrap" style="max-width:580px;margin:2rem auto 0">
+      <span class="search-icon">🔍</span>
+      <input class="search-input" id="landingSearch" placeholder="Search books, topics, subjects…" autocomplete="off" oninput="onLandingSearch(this.value)" onkeydown="onLandingKey(event)"/>
+      <button class="search-clear" id="landingClear" onclick="clearLandingSearch()">✕</button>
+      <div class="autocomplete-dropdown" id="acDropdown"></div>
+    </div>
+  </div>
+
+  <div class="institutes-section">
+    <div class="institutes-heading">Browse by College / Institute</div>
+    <div class="institutes-grid">
+      <div class="institute-card" onclick="showInstitute('education')">
+        <div class="institute-icon">🎓</div>
+        <div class="institute-name">College of Education</div>
+        <div class="institute-desc">Education, Ed Tech, Gen Ed, Research, Science Ed</div>
+        <div class="institute-count" id="cnt-education">— books</div>
+      </div>
+      <div class="institute-card" onclick="showInstitute('business')">
+        <div class="institute-icon">💼</div>
+        <div class="institute-name">College of Business</div>
+        <div class="institute-desc">Business, HRM, HE, Research</div>
+        <div class="institute-count" id="cnt-business">— books</div>
+      </div>
+      <div class="institute-card" onclick="showInstitute('cs')">
+        <div class="institute-icon">💻</div>
+        <div class="institute-name">College of Computer Studies</div>
+        <div class="institute-desc">ICT, Computer Engineering, Research</div>
+        <div class="institute-count" id="cnt-cs">— books</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HOW TO USE -->
+  <div class="howto-section">
+    <div class="howto-heading">How to Use This Library</div>
+    <div class="howto-divider"></div>
+    <div class="howto-body">
+      <p>The CDM Digital Library gives every student of Colegio de Montalban free access to a curated collection of academic books across all colleges and fields of study. Simply choose your college, browse or search for a title, and hit <strong>Read</strong> to open it directly in your browser — no downloads or sign-ups required.</p>
+      <p>Each book is tagged by subject area so you know exactly what it covers at a glance —
+        <span class="howto-tags">
+          <span class="tag-badge tag-Education">Education</span>
+          <span class="tag-badge tag-Ed-Tech">Ed Tech</span>
+          <span class="tag-badge tag-Business">Business</span>
+          <span class="tag-badge tag-HRM">HRM</span>
+          <span class="tag-badge tag-HE">HE</span>
+          <span class="tag-badge tag-ICT">ICT</span>
+          <span class="tag-badge tag-Comp-Eng">Comp Eng</span>
+          <span class="tag-badge tag-Research">Research</span>
+          <span class="tag-badge tag-Science-Ed">Science Ed</span>
+          <span class="tag-badge tag-Gen-Ed">Gen Ed</span>
+        </span>
+        — and a book can carry more than one tag if it spans multiple areas. Use the filter pills inside each college page to narrow results by tag. Found something worth revisiting? Tap the <strong>🔖 bookmark icon</strong> on any book to save it — your bookmarks are stored on your device and will still be there the next time you open the library.</p>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand-title">CDM Digital Library</div>
+        <div class="footer-brand-sub">Colegio de Montalban<br>Digital Resource Collection<br>Serving students across all colleges</div>
+      </div>
+      <div>
+        <div class="footer-col-title">Quick Access</div>
+        <ul class="footer-links">
+          <li onclick="showInstitute('education')">🎓 College of Education</li>
+          <li onclick="showInstitute('business')">💼 College of Business</li>
+          <li onclick="showInstitute('cs')">💻 College of Computer Studies</li>
+          <li onclick="showBookmarks()">🔖 My Bookmarks</li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Categories</div>
+        <ul class="footer-links">
+          <li>Education · Ed Tech · Gen Ed</li>
+          <li>Business · HRM · HE</li>
+          <li>ICT · Computer Engineering</li>
+          <li>Research · Science Ed</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2026 Colegio de Montalban. All rights reserved.</div>
+      <div class="footer-badge">📚 CDM Digital Library beta v1.4.0.0</div>
+    </div>
+  </footer>
+</div>
+
+<!-- VIEW: INSTITUTE -->
+<div class="view" id="view-institute">
+  <div class="page-header">
+    <button class="back-btn" onclick="goBack()">← Back</button>
+    <div class="page-title" id="inst-title">College</div>
+    <div class="page-subtitle" id="inst-subtitle"></div>
+  </div>
+  <div class="controls-bar">
+    <div class="controls-top">
+      <div class="search-wrap-inline">
+        <span class="search-icon" style="font-size:0.9rem">🔍</span>
+        <input class="search-input" id="instSearch" placeholder="Search within this college…" autocomplete="off" oninput="filterInstBooks()"/>
+      </div>
+      <div class="book-count-label" id="instCountLabel"></div>
+    </div>
+    <div class="filter-pills" id="instPills"></div>
+  </div>
+  <div class="book-list" id="instBookList"></div>
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand-title">CDM E-Library</div>
+        <div class="footer-brand-sub">Colegio de Montalban<br>Digital Resource Collection</div>
+      </div>
+      <div>
+        <div class="footer-col-title">Quick Access</div>
+        <ul class="footer-links">
+          <li onclick="goHome()">🏠 Home</li>
+          <li onclick="showInstitute('education')">🎓 College of Education</li>
+          <li onclick="showInstitute('business')">💼 College of Business</li>
+          <li onclick="showInstitute('cs')">💻 College of Computer Studies</li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">My Library</div>
+        <ul class="footer-links">
+          <li onclick="showBookmarks()">🔖 My Bookmarks</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2024 Colegio de Montalban. All rights reserved.</div>
+      <div class="footer-badge">📚 CDM E-Library v1.0</div>
+    </div>
+  </footer>
+</div>
+
+<!-- VIEW: BOOK DETAIL -->
+<div class="view" id="view-detail">
+  <div class="page-header">
+    <button class="back-btn" onclick="goBack()">← Back</button>
+    <div class="page-title">Book Detail</div>
+  </div>
+  <div class="detail-wrap">
+    <div class="detail-card">
+      <div class="detail-icon" id="detailIcon">📖</div>
+      <div class="detail-title" id="detailTitle"></div>
+      <div class="detail-tags" id="detailTags"></div>
+      <div class="detail-actions">
+        <button class="btn-read-lg" id="detailReadBtn">📖 Read Book</button>
+        <button class="btn-bm-lg" id="detailBmBtn">🔖 Bookmark</button>
+      </div>
+      <div class="detail-note">
+        📋 This book opens in the CDM digital reader. Make sure you have a stable internet connection for the best reading experience.
+      </div>
+    </div>
+  </div>
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand-title">CDM Digital Library</div>
+        <div class="footer-brand-sub">Colegio de Montalban<br>Digital Resource Collection</div>
+      </div>
+      <div>
+        <div class="footer-col-title">Quick Access</div>
+        <ul class="footer-links">
+          <li onclick="goHome()">🏠 Home</li>
+          <li onclick="showBookmarks()">🔖 My Bookmarks</li>
+        </ul>
+      </div>
+      <div></div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2026 Colegio de Montalban. All rights reserved.</div>
+      <div class="footer-badge">📚 CDM Digital Library beta v1.4.0.0</div>
+    </div>
+  </footer>
+</div>
+
+<!-- VIEW: BOOKMARKS -->
+<div class="view" id="view-bookmarks">
+  <div class="page-header">
+    <button class="back-btn" onclick="goBack()">← Back</button>
+    <div class="page-title">My Bookmarks</div>
+    <div class="page-subtitle" id="bmSubtitle"></div>
+  </div>
+  <div class="book-list" id="bmBookList"></div>
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand-title">CDM Digital Library</div>
+        <div class="footer-brand-sub">Colegio de Montalban<br>Digital Resource Collection</div>
+      </div>
+      <div>
+        <div class="footer-col-title">Quick Access</div>
+        <ul class="footer-links">
+          <li onclick="goHome()">🏠 Home</li>
+          <li onclick="showInstitute('education')">🎓 College of Education</li>
+          <li onclick="showInstitute('business')">💼 College of Business</li>
+          <li onclick="showInstitute('cs')">💻 College of Computer Studies</li>
+        </ul>
+      </div>
+      <div></div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2026 Colegio de Montalban. All rights reserved.</div>
+      <div class="footer-badge">📚 CDM Digital Library beta v1.4.0.0</div>
+    </div>
+  </footer>
+</div>
+
+<script>
+// ===== BOOK DATA =====
+const BOOKS = [
+  {id:0,title:"A Guide to Qualitative Field Research",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FA+Guide+to+Qualitative+Field+Research.pdf",tags:["Research"]},
+  {id:1,title:"A Study of Consumer Behaviour and Management of Advertisement",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FA+Study+of+Consumer+Behaviour+and+Management+of+Advertisement.pdf",tags:["Business"]},
+  {id:2,title:"A Study of Consumer Behaviour and Management of Promotion",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FA+Study+of+Consumer+Behaviour+and+Management+of+Promotion.pdf",tags:["Business"]},
+  {id:3,title:"A Textbook of Education",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FA+Textbook+of+Education.pdf",tags:["Education"]},
+  {id:4,title:"Adult Education for Social Needs",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FAdult+Education+for+Social+Needs.pdf",tags:["Education"]},
+  {id:5,title:"Advanced Research Techniques in Marketing",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FAdvanced+Research+Techniques+in+Marketing.pdf",tags:["Business","Research"]},
+  {id:6,title:"Advancing Technology for Educational Development",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FAdvancing+Technology+for+Educational+Development.pdf",tags:["Ed Tech","Education"]},
+  {id:7,title:"Algorithms and Parallel Computing",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FAlgorithms+and+Parallel+Computing.pdf",tags:["ICT","Comp Eng"]},
+  {id:8,title:"Algorithms for VLSI Design Automation",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FAlgorithms+for+VLSI+Design+Automation.pdf",tags:["Comp Eng"]},
+  {id:9,title:"Algorithms: Design and Analysis",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FAlgorithms_+Design+and+Analysis.pdf",tags:["ICT"]},
+  {id:10,title:"An Introduction to Cryptography and Network Security",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FAn+Introduction+to+Cryptography+and+Network+Security.pdf",tags:["ICT"]},
+  {id:11,title:"An Introduction to Cyber Security",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FAn+Introduction+to+Cyber+Security.pdf",tags:["ICT"]},
+  {id:12,title:"An Introduction to Data Management, Statistical Analysis and Techniques",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FAn+Introduction+to+Data+Management%2C+Statistical+Analysis+and+Techniques.pdf",tags:["ICT","Research"]},
+  {id:13,title:"An Introduction to Digital Marketing",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FAn+Introduction+to+Digital+Marketing+.pdf",tags:["Business"]},
+  {id:14,title:"An Introduction to Programming Language",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FAn+Introduction+to+Programming+Language.pdf",tags:["ICT"]},
+  {id:15,title:"An Introduction to Software Architecture",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FAn+Introduction+to+Software+Architecture.pdf",tags:["ICT"]},
+  {id:16,title:"An Overview of Soft Skills and Personality Development",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FAn+Overview+of+Soft+Skills+and+Personality+Development.pdf",tags:["Gen Ed"]},
+  {id:17,title:"An Understanding of Architecture in Computer and Parallel Processing",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FAn+Understanding+of+Architecture+in+Computer+and+Parallel+Processing+.pdf",tags:["Comp Eng"]},
+  {id:18,title:"An Understanding of Logic Design",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FAn+Understanding+of+Logic+Design.pdf",tags:["Comp Eng"]},
+  {id:19,title:"An Understanding to Data Communication and Computer Networks",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FAn+Understanding+to+Data+Communication+and+Computer+Networks.pdf",tags:["ICT"]},
+  {id:20,title:"Analysis and Design of Object Orientation",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FAnalysis+and+Design+of+Object+Orientation.pdf",tags:["ICT"]},
+  {id:21,title:"Analytical Study of Audio-Visual Aids in Education",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FAnalytical+Study+of+Audio-Visual+Aids+in+Education.pdf",tags:["Ed Tech"]},
+  {id:22,title:"Application of Statistical Analysis of Management Data",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FApplication+of+Statistical+Analysis+of+Management+Data.pdf",tags:["Business","Research"]},
+  {id:23,title:"Applied Educational Psychology",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FApplied+Educational+Psychology.pdf",tags:["Education"]},
+  {id:24,title:"Aspects of Technical Development and Educational Technology",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FAspects+of+Technical+Development+and+Educational+Technology.pdf",tags:["Ed Tech"]},
+  {id:25,title:"Basics of Hospitality Management",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FBasics+of+Hospitality+Management.pdf",tags:["HE","Business"]},
+  {id:26,title:"Basics of Logic",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FBasics+of+Logic.pdf",tags:["Comp Eng"]},
+  {id:27,title:"Basics of Mechanics and Waves",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FBasics+of+Mechanics+and+Waves.pdf",tags:["Science Ed"]},
+  {id:28,title:"Basics of Operation Research",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FBasics+of+Operation+Research.pdf",tags:["Science Ed"]},
+  {id:29,title:"Basics of Pattern Recognition",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FBasics+of+Pattern+Recognition.pdf",tags:["Science Ed","Comp Eng"]},
+  {id:30,title:"Brand Management Strategies",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FBrand+Management+Strategies.pdf",tags:["Business"]},
+  {id:31,title:"Business Administration: Strategies and Implementations",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FBusiness+Administration_+Strategies+and+Implementations.pdf",tags:["Business"]},
+  {id:32,title:"Business Organisation and Management",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FBusiness+Organisation+and+Management.pdf",tags:["Business"]},
+  {id:33,title:"Business Relationship Management",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FBusiness+Relationship+Management.pdf",tags:["Business"]},
+  {id:34,title:"C++ Programming for Object Orientation",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FC%2B%2B+Programming+for+Object+Orientation.pdf",tags:["ICT"]},
+  {id:35,title:"Capital Markets and Business Economics",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FCapital+Markets+and+Business+Economics.pdf",tags:["Business"]},
+  {id:36,title:"Computer Architecture and Organisation",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FComputer+Architecture+and+Organisation.pdf",tags:["Comp Eng"]},
+  {id:37,title:"Computer Science and Electrical Engineering",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FComputer+Science+and+Electrical+Engineering.pdf",tags:["Comp Eng","ICT"]},
+  {id:38,title:"Concepts of Educational and Psychological Assessments",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FConcepts+of+Educational+and+Psychological+Assessments.pdf",tags:["Education"]},
+  {id:39,title:"Concepts of Electronic Devices and Circuits",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FConcepts+of+Electronic+Devices+and+Circuits.pdf",tags:["Comp Eng"]},
+  {id:40,title:"Current Advances in Optical Fibres Telecommunications",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FCurrent+Advances+in+Optical+Fibres+Telecommunications.pdf",tags:["Comp Eng"]},
+  {id:41,title:"Current Issues and Prospects of Vocational Education",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FCurrent+Issues+and+Prospects+of+Vocational+Education.pdf",tags:["Education"]},
+  {id:42,title:"Current Trends in Business Management Concepts",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FCurrent+Trends+in+Business+Management+Concepts.pdf",tags:["Business"]},
+  {id:43,title:"Current Trends in Literacy Education",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FCurrent+Trends+in+Literacy+Education.pdf",tags:["Education"]},
+  {id:44,title:"Curriculum Development and Educational Technology",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FCurriculum+Development+and+Educational+Technology.pdf",tags:["Ed Tech","Education"]},
+  {id:45,title:"Cybercrime: Safeguard Legalities and Counter-Technology for Cyber Laws",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FCybercrime_+Safeguard+Legalities+and+Counter-Technology+for+Cyber+Laws.pdf",tags:["ICT"]},
+  {id:46,title:"Database Management System and Data Modeling",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FDatabase+Management+System+and+Data+Modeling.pdf",tags:["ICT"]},
+  {id:47,title:"Designing of Applied Qualitative Research",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FDesigning+of+Applied+Qualitative+Research.pdf",tags:["Research"]},
+  {id:48,title:"Development of Educational System",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FDevelopment+of+Educational+System.pdf",tags:["Education"]},
+  {id:49,title:"Development of Personality and Communication",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FDevelopment+of+Personality+and+Communication.pdf",tags:["Gen Ed"]},
+  {id:50,title:"Developmental Methodologies of Software Architecture",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FDevelopmental+Methodologies+of+Software+Architecture.pdf",tags:["ICT"]},
+  {id:51,title:"Digital Marketing",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FDigital+Marketing.pdf",tags:["Business"]},
+  {id:52,title:"Digitalization of Logic Design",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FDigitalization+of+Logic+Design.pdf",tags:["Comp Eng"]},
+  {id:53,title:"E-Library and Development of Information",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FE-library+and+Development+of+Information.pdf",tags:["ICT"]},
+  {id:54,title:"Education and Human Development",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FEducation+and+Human+Development.pdf",tags:["Education"]},
+  {id:55,title:"Education for Emerging Needs of Society at Global Level",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FEducation+for+Emerging+Needs+of+Society+at+Global+Level.pdf",tags:["Education"]},
+  {id:56,title:"Education in the Global Age: Policy, Practice and Promise in Emerging Societies",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FEducation+in+the+Global+Age_+Policy%2C+Practice+and+Promise+in+Emerging+Societies.pdf",tags:["Education"]},
+  {id:57,title:"Education Perspective in Sports Psychology",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FEducation+Perspective+in+Sports+Psychology.pdf",tags:["Education","Science Ed"]},
+  {id:58,title:"Education: Enable Learning Process",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FEducation_+Enable+Learning+Process.pdf",tags:["Education"]},
+  {id:59,title:"Education, Globalization, and Social Change",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FEducation%2C+Globalization%2C+and+Social+Change.pdf",tags:["Education"]},
+  {id:60,title:"Elementary Education System",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FElementary+Education+System.pdf",tags:["Education"]},
+  {id:61,title:"Essentials of Data Communication and Networks",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FEssentials+of+Data+Communication+and+Networks++.pdf",tags:["ICT"]},
+  {id:62,title:"Essentials of Education Physiology",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FEssentials+of+Education+Physiology.pdf",tags:["Education","Science Ed"]},
+  {id:63,title:"Essentials of Educational Technology",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FEssentials+of+Educational+Technology.pdf",tags:["Ed Tech"]},
+  {id:64,title:"Essentials of Information Technology",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FEssentials+of+Information+Technology.pdf",tags:["ICT"]},
+  {id:65,title:"Essentials of Marketing",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FEssentials+of+Marketing.pdf",tags:["Business"]},
+  {id:66,title:"Essentials of Mobile Computing Principles",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FEssentials+of+Mobile+Computing+Principles.pdf",tags:["ICT"]},
+  {id:67,title:"Food and Beverage Service and Management",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FFood+and+Beverage+Service+and+Management.pdf",tags:["HE"]},
+  {id:68,title:"Foreign Resources and Economic Development",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FForeign+Resources+and+Economic+Development.pdf",tags:["Business"]},
+  {id:69,title:"Fundamental Concepts and Skills of Business Communication",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FFundamental+Concepts+and+Skills+of+Business+Communication.pdf",tags:["Business","Gen Ed"]},
+  {id:70,title:"Fundamentals of Cyber Security",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FFundamentals+of+Cyber+Security.pdf",tags:["ICT"]},
+  {id:71,title:"Fundamentals of Electric Circuit Theory",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FFundamentals+of+Electric+Circuit+Theory.pdf",tags:["Comp Eng"]},
+  {id:72,title:"Fundamentals of Literacy and Education",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FFundamentals+of+Literacy+and+Education.pdf",tags:["Education"]},
+  {id:73,title:"Guide to Multilingual Approach for Qualitative Fieldwork",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FGuide+to+Multilingual+Approach+for+Qualitative+Fieldwork.pdf",tags:["Research"]},
+  {id:74,title:"Handbook of Educational Psychology",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FHandbook+of+Educational+Psychology.pdf",tags:["Education"]},
+  {id:75,title:"Handbook of Energy Efficiency and Renewable Energy",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FHandbook+of+Energy+Efficiency+and+Renewable+Energy.pdf",tags:["Science Ed"]},
+  {id:76,title:"Handbook of Nonparametric Statistical Approaches",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FHandbook+of+Nonparametric+Statistical+Approaches.pdf",tags:["Research"]},
+  {id:77,title:"High Voltage Engineering Fundamentals",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FHigh+Voltage+Engineering+Fundamentals.pdf",tags:["Comp Eng"]},
+  {id:78,title:"Hospitality Marketing",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FHospitality+Marketing.pdf",tags:["HE","Business"]},
+  {id:79,title:"Importance of Adult and Social Education",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FImportance+of+Adult+and+Social+Education.pdf",tags:["Education"]},
+  {id:80,title:"Importance of Curriculum Development in Education Process",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FImportance+of+Curriculum+Development+in+Education+Process.pdf",tags:["Education"]},
+  {id:81,title:"Importance of Education in Personality Development",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FImportance+of+Education+in+Personality+Development.pdf",tags:["Education","Gen Ed"]},
+  {id:82,title:"Importance of Education to Women Empowerment",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FImportance+of+Education+to+Women+Empowerment.pdf",tags:["Education"]},
+  {id:83,title:"Information Systems Analysis and Design",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FInformation+Systems+Analysis+and+Design.pdf",tags:["ICT"]},
+  {id:84,title:"Information Technology: Basics",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FInformation+Technology_+Basics.pdf",tags:["ICT"]},
+  {id:85,title:"Intellectual Property and E-commerce Security in Cyber Laws",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FIntellectual+Property+and+E-commerce+Security+in+Cyber+Laws.pdf",tags:["ICT"]},
+  {id:86,title:"Introduction of Parallel Computer Architecture",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FIntroduction+of+Parallel+Computer+Architecture.pdf",tags:["Comp Eng"]},
+  {id:87,title:"Introduction to Applied Educational Learning",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FIntroduction+to+Applied+Educational+Learning.pdf",tags:["Education"]},
+  {id:88,title:"Introduction to Business Communication and Personality Development",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FIntroduction+to+Business+Communication+and+Personality+Development.pdf",tags:["Business","Gen Ed"]},
+  {id:89,title:"Introduction to Educational Technology",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FIntroduction+To+Educational+Technology.pdf",tags:["Ed Tech"]},
+  {id:90,title:"Introduction to Logic for Computer Science",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FIntroduction+to+Logic+for+Computer+Science.pdf",tags:["ICT","Comp Eng"]},
+  {id:91,title:"Introduction to Modern Cryptography and Network Security",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FIntroduction+to+Modern+Cryptography+and+Network+Security.pdf",tags:["ICT"]},
+  {id:92,title:"Introduction to Operations Research",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FIntroduction+to+Operations+Research.pdf",tags:["Science Ed"]},
+  {id:93,title:"Introduction to Optical Fibre Communications",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FIntroduction+to+Optical+Fibre+Communications.pdf",tags:["Comp Eng"]},
+  {id:94,title:"Introduction to Pattern Recognition Techniques",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FIntroduction+to+Pattern+Recognition+Techniques+%284%29.pdf",tags:["Comp Eng","Science Ed"]},
+  {id:95,title:"Logistics and Supply Chain Management",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FLogistics+and+Supply+Chain+Management.pdf",tags:["Business"]},
+  {id:96,title:"Management of Global Human Resource",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FManagement+of+Global+Human+Resource.pdf",tags:["Business","HRM"]},
+  {id:97,title:"Management of Global Marketing",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FManagement+of+Global+Marketing.pdf",tags:["Business"]},
+  {id:98,title:"Management of Hospitality and Sales",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FManagement+of+Hospitality+and+Sales.pdf",tags:["HE","Business"]},
+  {id:99,title:"Management of Leadership and Change",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FManagement+of+Leadership+and+Change.pdf",tags:["Business"]},
+  {id:100,title:"Management of Logistics and Supply Chain",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FManagement+of+Logistics+and+Supply+Chain.pdf",tags:["Business"]},
+  {id:101,title:"Management of Operations",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FManagement+of+Operations.pdf",tags:["Business"]},
+  {id:102,title:"Management of Supply Chain",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FManagement+of+Supply+Chain.pdf",tags:["Business"]},
+  {id:103,title:"Management Theory of Food and Beverages",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FManagement+Theory+of+Food+and+Beverages.pdf",tags:["HE"]},
+  {id:104,title:"Managerial Economics",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FManagerial+Economics.pdf",tags:["Business"]},
+  {id:105,title:"Managing e-Commerce and Mobile Computing Services",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FManaging+e-Commerce+and+Mobile+Computing+Services.pdf",tags:["ICT","Business"]},
+  {id:106,title:"Marketing and Its Importance",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FMarketing+and+It%27s+Importance.pdf",tags:["Business"]},
+  {id:107,title:"Marketing and Its Recent Developed Techniques",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FMarketing+and+It%27s+Recent+Developed+Techniques.pdf",tags:["Business"]},
+  {id:108,title:"Marketing Management Strategies",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FMarketing+Management+Strategies.pdf",tags:["Business"]},
+  {id:109,title:"Methodology of Educational Research",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FMethodology+of+Educational+Research.pdf",tags:["Education","Research"]},
+  {id:110,title:"Methods of Business Research",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FMethods+of+Business+Research.pdf",tags:["Business","Research"]},
+  {id:111,title:"Mobile Computing: Principles",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FMobile+Computing_+Principles.pdf",tags:["ICT"]},
+  {id:112,title:"Mobile IP: Technology of Mobile Networking",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FMobile+IP_+Technology+of+Mobile+Networking.pdf",tags:["ICT"]},
+  {id:113,title:"Modern Microelectronics and Circuit Concepts",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FModern+Microelectronics+and+Circuit+Concepts.pdf",tags:["Comp Eng"]},
+  {id:114,title:"Object Oriented Analysis and Design",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FObject+Oriented+Analysis+and+Design.pdf",tags:["ICT"]},
+  {id:115,title:"Object Oriented Programming using C++",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FObject+Oriented+Programming+using+C%2B%2B.pdf",tags:["ICT"]},
+  {id:116,title:"Office Management",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FOffice+Management.pdf",tags:["Business"]},
+  {id:117,title:"Operations Management",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FOperations+Management.pdf",tags:["Business"]},
+  {id:118,title:"Organizational Behaviour: Concepts, Skills and Best Practices",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FOrganizational+Behaviour_+Concepts%2C+Skills+and+Best+Practices+%281%29.pdf",tags:["Business"]},
+  {id:119,title:"Perspectives of Sociology in Education",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FPerspectives+of+Sociology+in+Education.pdf",tags:["Education"]},
+  {id:120,title:"Policy of Business and Management of Strategies",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FPolicy+of+Business+and+Management+of+Strategies.pdf",tags:["Business"]},
+  {id:121,title:"Principles and Practices of Programming Languages",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FPrinciples+and+Practices+of+Programming+Languages.pdf",tags:["ICT"]},
+  {id:122,title:"Principles of Computer Programming Language",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FPrinciples+of+Computer+Programming+Language.pdf",tags:["ICT"]},
+  {id:123,title:"Principles of Education",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FPrinciples+of+Education.pdf",tags:["Education"]},
+  {id:124,title:"Programming Languages: Principles and Practices",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FProgramming+Languages_+Principles+and+Practices.pdf",tags:["ICT"]},
+  {id:125,title:"Psychology in Physical Education and Sport",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FPsychology+in+Physical+Education+and+Sport.pdf",tags:["Education","Science Ed"]},
+  {id:126,title:"Research Advances in Business and Management",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FResearch+Advances+in+Business+and+Management.pdf",tags:["Business","Research"]},
+  {id:127,title:"Research Methodology and Quantitative Techniques",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FResearch+Methodology+and+Quantitative+Techniques.pdf",tags:["Research"]},
+  {id:128,title:"Research Methodology for Commerce and Management",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FResearch+Methodology+for+Commerce+and+Management.pdf",tags:["Business","Research"]},
+  {id:129,title:"Retail Management",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FRetail+Management.pdf",tags:["Business"]},
+  {id:130,title:"Role of Education in Development of Rural Communities",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FRole+of+Education+in+Development+of+Rural+Communities.pdf",tags:["Education"]},
+  {id:131,title:"Role of Education in Social Change",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FRole+of+Education+in+Social+Change.pdf",tags:["Education"]},
+  {id:132,title:"Role of Education in Women Empowerment",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FRole+of+Education+in+Women+Empowerment.pdf",tags:["Education"]},
+  {id:133,title:"Rural Development: Educational Perspective",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FRural+Development_+Educational+Perspective.pdf",tags:["Education"]},
+  {id:134,title:"Skills and Techniques of Business Communication",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FSkills+and+Techniques+of+Business+Communication.pdf",tags:["Business","Gen Ed"]},
+  {id:135,title:"Social Learning and Personality Development",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FSocial+Learning+and+Personality+Development.pdf",tags:["Gen Ed"]},
+  {id:136,title:"Soft Skills and Personality Development",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FSoft+Skills+and+Personality+Development.pdf",tags:["Gen Ed"]},
+  {id:137,title:"Strategic Business Management",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FStrategic+Business+Management.pdf",tags:["Business"]},
+  {id:138,title:"Study of Algorithms: Design and Analysis",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FStudy+of+Algorithms_+Design+and+Analysis.pdf",tags:["ICT"]},
+  {id:139,title:"Study of Cyber Crime and Information Technology",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FStudy+of+Cyber+Crime+and+Information+Technology.pdf",tags:["ICT"]},
+  {id:140,title:"Study of Research Methodology and Quantitative Techniques",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FStudy+of+Research+Methodology+and+Quantitative+Techniques.pdf",tags:["Research"]},
+  {id:141,title:"Technological Perspective of Education and Curriculum Development",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FTechnological+Perspective+of+Education+and+Curriculum+Development.pdf",tags:["Ed Tech","Education"]},
+  {id:142,title:"Technologies in E-commerce and Mobile Commerce",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FTechnologies+in+E-commerce+and+Mobile+Commerce.pdf",tags:["ICT","Business"]},
+  {id:143,title:"Textbook of Linear Integrated Circuits",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FTextbook+of+Linear+Integrated+Circuits.pdf",tags:["Comp Eng"]},
+  {id:144,title:"Theories and Concepts of Education Psychology",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FTheories+and+Concepts+of+Education+Psychology.pdf",tags:["Education"]},
+  {id:145,title:"Theory and Applications of Operations Research",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FTheory+and+Applications+of+Operations+Research.pdf",tags:["Science Ed"]},
+  {id:146,title:"Theory of Modern Educational Technology and Quality Education",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FTheory+of+Modern+Educational+Technology+and+Quality+Education.pdf",tags:["Ed Tech","Education"]},
+  {id:147,title:"Women Empowerment and Education",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FWomen+Empowerment+and+Education.pdf",tags:["Education"]},
+  {id:148,title:"Women's Empowerment Through Education",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FWomen%27s+Empowerment+Through+Education.pdf",tags:["Education"]},
+  {id:149,title:"Working Capital Management",url:"https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fguarantechph.com%2FWorking+Capital+Management.pdf",tags:["Business"]}
+];
+
+// ===== INSTITUTE CONFIG =====
+const INSTITUTES = {
+  education: {
+    name:"College of Education",
+    icon:"🎓",
+    desc:"Education, Educational Technology, General Education, Research, and Science Education",
+    tags:["Education","Ed Tech","Gen Ed","Research","Science Ed"]
+  },
+  business: {
+    name:"College of Business",
+    icon:"💼",
+    desc:"Business Administration, Human Resource Management, Hospitality & Restaurant Management, and Research",
+    tags:["Business","HRM","HE","Research"]
+  },
+  cs: {
+    name:"College of Computer Studies",
+    icon:"💻",
+    desc:"Information & Communications Technology, Computer Engineering, and Research",
+    tags:["ICT","Comp Eng","Research"]
+  }
+};
+
+// ===== TAG DISPLAY MAP =====
+const TAG_LABELS = {
+  "Education":"Education","Ed Tech":"Ed Tech","Gen Ed":"Gen Ed",
+  "Research":"Research","Science Ed":"Science Ed",
+  "Business":"Business","HRM":"HRM","HE":"HE",
+  "ICT":"ICT","Comp Eng":"Comp Eng"
+};
+
+// ===== STATE =====
+let bookmarks = JSON.parse(localStorage.getItem('cdm_bookmarks')||'[]');
+let history = [];
+let currentInstitute = null;
+let currentFilter = 'All';
+let acIndex = -1;
+
+// ===== INIT =====
+document.addEventListener('DOMContentLoaded', () => {
+  updateCounts();
+  updateBmBadge();
+  // Close autocomplete on outside click
+  document.addEventListener('click', e => {
+    if(!e.target.closest('.search-wrap')) closeAC();
+  });
+});
+
+function updateCounts(){
+  // Institute counts (unique books per institute)
+  for(const [key, inst] of Object.entries(INSTITUTES)){
+    const count = BOOKS.filter(b => b.tags.some(t => inst.tags.includes(t))).length;
+    const el = document.getElementById('cnt-'+key);
+    if(el) el.textContent = count + ' books';
+  }
+  document.getElementById('totalCount').textContent = BOOKS.length;
+}
+
+function updateBmBadge(){
+  const el = document.getElementById('bmCount');
+  el.textContent = bookmarks.length;
+  el.classList.toggle('visible', bookmarks.length > 0);
+}
+
+function saveBookmarks(){
+  localStorage.setItem('cdm_bookmarks', JSON.stringify(bookmarks));
+  updateBmBadge();
+}
+
+function isBookmarked(id){ return bookmarks.includes(id); }
+
+function toggleBookmark(id){
+  if(isBookmarked(id)){
+    bookmarks = bookmarks.filter(x => x !== id);
+  } else {
+    bookmarks.push(id);
+  }
+  saveBookmarks();
+  refreshBmButtons(id);
+}
+
+function refreshBmButtons(id){
+  document.querySelectorAll('.btn-bm[data-id="'+id+'"]').forEach(btn => {
+    btn.classList.toggle('bookmarked', isBookmarked(id));
+    btn.title = isBookmarked(id) ? 'Remove bookmark' : 'Bookmark';
+    btn.textContent = isBookmarked(id) ? '🔖' : '🏷';
+  });
+  const dbmBtn = document.getElementById('detailBmBtn');
+  if(dbmBtn && parseInt(dbmBtn.dataset.id) === id){
+    dbmBtn.textContent = isBookmarked(id) ? '🔖 Bookmarked' : '🔖 Bookmark';
+    dbmBtn.classList.toggle('bookmarked', isBookmarked(id));
+  }
+}
+
+// ===== VIEW SWITCHING =====
+function showView(viewId){
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.getElementById('view-'+viewId).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+function goHome(){
+  history = [];
+  clearLandingSearch();
+  showView('landing');
+}
+
+function goBack(){
+  if(history.length > 0){
+    const prev = history.pop();
+    if(prev.view === 'landing') { showView('landing'); }
+    else if(prev.view === 'institute') { _showInstitute(prev.key, false); }
+    else if(prev.view === 'bookmarks') { _showBookmarks(false); }
+  } else {
+    showView('landing');
+  }
+}
+
+// ===== LANDING SEARCH (AUTOCOMPLETE) =====
+function onLandingSearch(val){
+  const clear = document.getElementById('landingClear');
+  clear.classList.toggle('visible', val.length > 0);
+  acIndex = -1;
+  if(val.trim().length < 2){ closeAC(); return; }
+  const q = val.toLowerCase();
+  const matches = BOOKS.filter(b => b.title.toLowerCase().includes(q)).slice(0,10);
+  renderAC(matches, val);
+}
+
+function renderAC(matches, q){
+  const dd = document.getElementById('acDropdown');
+  if(matches.length === 0){
+    dd.innerHTML = '<div class="ac-no-results">No books found for "'+q+'"</div>';
+    dd.classList.add('open');
+    return;
+  }
+  dd.innerHTML = matches.map((b,i) =>
+    `<div class="ac-item" data-id="${b.id}" onclick="openBookFromAC(${b.id})">
+      <div class="ac-item-title">${highlight(b.title, q)}</div>
+      <div class="ac-item-tags">${b.tags.map(t=>'<span class="tag-badge tag-'+t.replace(' ','-')+'">'+t+'</span>').join('')}</div>
+    </div>`
+  ).join('');
+  dd.classList.add('open');
+}
+
+function highlight(text, q){
+  const idx = text.toLowerCase().indexOf(q.toLowerCase());
+  if(idx < 0) return text;
+  return text.slice(0,idx)+'<mark style="background:#d4f0df;border-radius:2px">'+text.slice(idx,idx+q.length)+'</mark>'+text.slice(idx+q.length);
+}
+
+function closeAC(){
+  document.getElementById('acDropdown').classList.remove('open');
+  acIndex = -1;
+}
+
+function clearLandingSearch(){
+  document.getElementById('landingSearch').value = '';
+  document.getElementById('landingClear').classList.remove('visible');
+  closeAC();
+}
+
+function onLandingKey(e){
+  const dd = document.getElementById('acDropdown');
+  const items = dd.querySelectorAll('.ac-item');
+  if(e.key === 'ArrowDown'){ acIndex=Math.min(acIndex+1,items.length-1); updateACSelection(items); e.preventDefault(); }
+  else if(e.key === 'ArrowUp'){ acIndex=Math.max(acIndex-1,-1); updateACSelection(items); e.preventDefault(); }
+  else if(e.key === 'Enter'){
+    if(acIndex >= 0 && items[acIndex]){ items[acIndex].click(); }
+  }
+  else if(e.key === 'Escape'){ closeAC(); }
+}
+
+function updateACSelection(items){
+  items.forEach((el,i) => el.classList.toggle('selected', i===acIndex));
+  if(acIndex >= 0) items[acIndex].scrollIntoView({block:'nearest'});
+}
+
+function openBookFromAC(id){
+  closeAC();
+  clearLandingSearch();
+  history.push({view:'landing'});
+  showBookDetail(id);
+}
+
+// ===== INSTITUTE PAGE =====
+function showInstitute(key, pushHistory=true){
+  if(pushHistory) history.push({view:'landing'});
+  _showInstitute(key, false);
+}
+
+function _showInstitute(key, pushHistory=true){
+  currentInstitute = key;
+  currentFilter = 'All';
+  const inst = INSTITUTES[key];
+  document.getElementById('inst-title').textContent = inst.name;
+  document.getElementById('inst-subtitle').textContent = inst.desc;
+  document.getElementById('instSearch').value = '';
+
+  // Build filter pills
+  const pillsEl = document.getElementById('instPills');
+  const allTags = ['All', ...inst.tags];
+  pillsEl.innerHTML = allTags.map(t =>
+    `<button class="pill ${t==='All'?'active':''}" onclick="setInstFilter('${t}',this)">${t}</button>`
+  ).join('');
+
+  renderInstBooks();
+  showView('institute');
+}
+
+function setInstFilter(tag, btn){
+  currentFilter = tag;
+  document.querySelectorAll('#instPills .pill').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  filterInstBooks();
+}
+
+function filterInstBooks(){
+  renderInstBooks();
+}
+
+function renderInstBooks(){
+  const inst = INSTITUTES[currentInstitute];
+  const q = document.getElementById('instSearch').value.toLowerCase().trim();
+
+  let pool = BOOKS.filter(b => b.tags.some(t => inst.tags.includes(t)));
+  if(currentFilter !== 'All') pool = pool.filter(b => b.tags.includes(currentFilter));
+  if(q) pool = pool.filter(b => b.title.toLowerCase().includes(q));
+  pool.sort((a,b) => a.title.localeCompare(b.title));
+
+  document.getElementById('instCountLabel').textContent = pool.length + ' book' + (pool.length!==1?'s':'') + ' found';
+
+  const container = document.getElementById('instBookList');
+  if(pool.length === 0){
+    container.innerHTML = `<div class="no-results"><div class="no-results-icon">📭</div><div>No books found</div></div>`;
+    return;
+  }
+  container.innerHTML = pool.map(b => renderBookRow(b)).join('');
+}
+
+// ===== BOOK ROW =====
+function renderBookRow(b){
+  const bmClass = isBookmarked(b.id) ? 'bookmarked' : '';
+  const bmIcon = isBookmarked(b.id) ? '🔖' : '🏷';
+  return `<div class="book-row">
+    <div class="book-row-info">
+      <div class="book-row-title">${b.title}</div>
+      <div class="book-row-tags">${b.tags.map(t=>'<span class="tag-badge tag-'+t.replace(' ','-')+'">'+TAG_LABELS[t]+'</span>').join('')}</div>
+    </div>
+    <div class="book-row-actions">
+      <button class="btn-read" onclick="window.open('${b.url}','_blank')">📖 Read</button>
+      <button class="btn-bm ${bmClass}" data-id="${b.id}" title="${bmClass?'Remove bookmark':'Bookmark'}" onclick="toggleBookmark(${b.id})">${bmIcon}</button>
+    </div>
+  </div>`;
+}
+
+// ===== BOOK DETAIL =====
+function showBookDetail(id){
+  const b = BOOKS.find(x => x.id === id);
+  if(!b) return;
+  document.getElementById('detailTitle').textContent = b.title;
+  document.getElementById('detailTags').innerHTML = b.tags.map(t=>'<span class="tag-badge tag-'+t.replace(' ','-')+'">'+TAG_LABELS[t]+'</span>').join('');
+  const readBtn = document.getElementById('detailReadBtn');
+  readBtn.onclick = () => window.open(b.url,'_blank');
+  const bmBtn = document.getElementById('detailBmBtn');
+  bmBtn.dataset.id = id;
+  bmBtn.textContent = isBookmarked(id) ? '🔖 Bookmarked' : '🔖 Bookmark';
+  bmBtn.classList.toggle('bookmarked', isBookmarked(id));
+  bmBtn.onclick = () => { toggleBookmark(id); };
+  showView('detail');
+}
+
+// ===== BOOKMARKS =====
+function showBookmarks(pushHistory=true){
+  if(pushHistory) history.push({view:'landing'});
+  _showBookmarks(false);
+}
+
+function _showBookmarks(){
+  const bmBooks = BOOKS.filter(b => bookmarks.includes(b.id));
+  document.getElementById('bmSubtitle').textContent = bmBooks.length + ' saved book' + (bmBooks.length!==1?'s':'');
+  const container = document.getElementById('bmBookList');
+  if(bmBooks.length === 0){
+    container.innerHTML = `<div class="bookmarks-empty">
+      <div class="bookmarks-empty-icon">🔖</div>
+      <div class="bookmarks-empty-title">No bookmarks yet</div>
+      <p style="font-size:0.85rem;color:var(--text-muted);margin-top:0.5rem">Browse a college collection and tap the bookmark icon to save books here.</p>
+    </div>`;
+  } else {
+    container.innerHTML = bmBooks.map(b => renderBookRow(b)).join('');
+  }
+  showView('bookmarks');
+}
+</script>
+</body>
+</html>
